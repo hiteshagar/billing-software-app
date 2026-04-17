@@ -12,12 +12,13 @@ import {
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { launchCamera } from 'react-native-image-picker';
-import ImageResizer from 'react-native-image-resizer';
+import ImageResizer from '@bam.tech/react-native-image-resizer';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 import { format, parseISO } from 'date-fns';
 
 import SearchableDropdown from '../components/SearchableDropdown';
+import { ensureCameraPermission } from '../utils/permissions';
 import InvoiceItemRow from '../components/InvoiceItemRow';
 import {
   getCustomers,
@@ -146,6 +147,11 @@ export default function EditInvoiceScreen({ navigation, route }) {
 
   const handlePhotoCapture = async (itemId) => {
     try {
+      const granted = await ensureCameraPermission();
+      if (!granted) {
+        Alert.alert('Camera Permission', 'Camera access was denied.');
+        return;
+      }
       const result = await launchCamera({
         mediaType: 'photo',
         quality: 1,

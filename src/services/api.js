@@ -4,7 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Android emulator uses 10.0.2.2 to reach host machine localhost.
 // Change to actual server IP when testing on a physical device.
 // e.g. const API_URL = 'http://192.168.1.100:3000';
-const API_URL = 'http://10.0.2.2:3000';
+//const API_URL = 'http://10.0.2.2:3000';
+const API_URL = 'https://billing-api.navkiraninfotech.com';
 
 const api = axios.create({
   baseURL: API_URL,
